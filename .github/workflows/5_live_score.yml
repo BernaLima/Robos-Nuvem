@@ -20,14 +20,13 @@ jobs:
       - name: 3. Instalando as bibliotecas necessarias
         run: |
           python -m pip install --upgrade pip
-          pip install firebase-admin requests
+          pip install -r requirements.txt
 
       - name: 4. Criando a Chave do Firebase
         run: |
-          mkdir -p robos_python
-          cat << 'EOF' > robos_python/chave-mestra.json
-          ${{ secrets.FIREBASE_KEY }}
+          cat << 'EOF' > chave-mestra.json
+          ${{ secrets.FIREBASE_CREDENTIALS }}
           EOF
 
       - name: 5. Rodando o Radar Ao Vivo
-        run: python robos_python/5_live_score.py
+        run: python 5_live_score.py
