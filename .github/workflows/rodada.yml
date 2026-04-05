@@ -1,0 +1,31 @@
+name: 2. Virada de Rodada
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [acionar_virada]
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixando o codigo
+        uses: actions/checkout@v3
+
+      - name: Instalando Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+        
+      - name: Instalando bibliotecas
+        run: pip install firebase-admin requests
+
+      - name: Criar chave secreta
+        run: |
+          mkdir -p robos_python
+          cat << 'EOF' > robos_python/chave-mestra.json
+          ${{ secrets.FIREBASE_KEY }}
+          EOF
+
+      - name: Rodar Robo de Rodada
+        run: python robos_python/4_virada_de_rodada.py
